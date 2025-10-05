@@ -39,7 +39,7 @@ class Pokemon():
         if level < 0 or level > 100:
             raise Exception("The level needs to be between 0 and 100")
         
-        self.name = data[name]
+        self.name = data["name"]
 
         self.life = data["stats"][0]["base_stat"]
 
@@ -62,10 +62,12 @@ class Pokemon():
                 self.moves.append(move)
                 print(f"{self.name} learned move {move.name}")
             else:
-                raise Exception(f"{self.name} can't learn more moves")
+                raise Exception(
+                    f"Pokemon of type {self.types[0]} can't learn move of type {move.type}"
+                )
         else:
             raise Exception(
-                f"Pokemon of type {self.types} can't learn move of type {move.type}"
+                f"{self.name} can't learn more moves"
             )
 
     def __str__(self):
@@ -82,4 +84,5 @@ cls()
 pika = Pokemon("pikachu", 10)
 
 print(pika)
-pika.learnMove("flamethrower")
+
+pika.learnMove(Moves("thunder"))
